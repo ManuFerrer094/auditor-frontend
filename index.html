@@ -24,6 +24,15 @@ button[disabled]{opacity:.55;cursor:wait}.acciones{display:flex;gap:10px;flex-wr
 ul{padding-left:1.2rem}li{margin:.45rem 0}
 #estado{min-height:1.6em}.hidden{display:none}
 footer{color:var(--muted);font-size:.95rem;margin-top:40px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700}
+.semaforo{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.rojo{background:#ef4444}.ambar{background:#f59e0b}.verde{background:#22c55e}
+.barra{height:14px;background:#1e293b;border-radius:999px;overflow:hidden;min-width:120px}
+.barra i{display:block;height:100%}
+.grafica{margin:16px 0}.grafica .fila{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;margin:8px 0}
+@media(max-width:640px){.grafica .fila{grid-template-columns:110px 1fr 40px}table{font-size:.85rem}}
 </style>
 </head>
 <body>
@@ -69,84 +78,147 @@ function normaliza(v){v=v.trim(); if(!/^https?:\/\//i.test(v)) v='https://'+v; r
 function clase(n){return n>=90?'ok':n>=50?'warn':'bad';}
 async function traer(url){
   const intentos=[
-    async()=>{const r=await fetch('https://api.microlink.io?url='+encodeURIComponent(url)+'&meta=false&data.html.selector=html&data.html.type=html'); if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json(); const h=j.data&&j.data.html; if(!h) throw new Error('sin contenido'); return h.startsWith('<head')?'<html>'+h+'</html>':h;},
-    async()=>{const r=await fetch('https://api.allorigins.win/get?url='+encodeURIComponent(url)); if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json(); if(!j.contents) throw new Error('sin contenido'); return j.contents;},
-    async()=>{const r=await fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)); if(!r.ok) throw new Error('HTTP '+r.status); return await r.text();},
-    async()=>{const r=await fetch('https://cors.eu.org/'+url); if(!r.ok) throw new Error('HTTP '+r.status); return await r.text();},
-    async()=>{const r=await fetch(url); if(!r.ok) throw new Error('HTTP '+r.status); return await r.text();}
+    async()=>{const r=await fetch('https://api.microlink.io?url='+encodeURIComponent(url)+'&screenshot=true&meta=true&data.html.selector=html&data.html.type=html'); if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json(); const h=j.data&&j.data.html; if(!h) throw new Error('sin contenido'); return {html:h.startsWith('<head')?'<html>'+h+'</html>':h,headers:j.headers||{},meta:j.data||{},status:j.statusCode,redirects:j.redirects||[]};},
+    async()=>{const r=await fetch('https://api.allorigins.win/get?url='+encodeURIComponent(url)); if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json(); if(!j.contents) throw new Error('sin contenido'); return {html:j.contents,headers:{},meta:{}};},
+    async()=>{const r=await fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)); if(!r.ok) throw new Error('HTTP '+r.status); return {html:await r.text(),headers:{},meta:{}};}
   ];
   let ultimo;
   for(const intento of intentos){
-    try{
-      const t0=performance.now();
-      const html=await intento();
-      if(html && html.length>50) return {html,ms:performance.now()-t0};
-      throw new Error('respuesta vacía');
-    }catch(e){ultimo=e;}
+    try{const t0=performance.now(); const d=await intento(); if(d.html&&d.html.length>50) return {...d,ms:performance.now()-t0}; throw new Error('respuesta vacía');}
+    catch(e){ultimo=e;}
   }
   throw ultimo||new Error('sin respuesta');
 }
-function analizar(url,html,ms){
+async function existe(url){
+  try{const r=await fetch('https://api.microlink.io?url='+encodeURIComponent(url)+'&meta=false'); const j=await r.json(); return j.statusCode>=200&&j.statusCode<400;}catch{return false;}
+}
+function analizar(url,datos){
+  const {html,ms,headers,meta}=datos;
   const doc=new DOMParser().parseFromString(html,'text/html');
-  const problemas=[]; let salud=100;
-  const resta=(p,titulo,detalle)=>{salud-=p;problemas.push({titulo,detalle});};
+  const host=new URL(url).hostname;
+  const cats={Rendimiento:100,Accesibilidad:100,SEO:100,Seguridad:100,'Calidad técnica':100};
+  const problemas=[];
+  const resta=(cat,p,titulo,detalle)=>{cats[cat]=Math.max(0,cats[cat]-p);problemas.push({cat,titulo,detalle,p});};
   const kb=Math.round(new Blob([html]).size/1024);
-  const scripts=doc.querySelectorAll('script').length;
+  const scripts=[...doc.querySelectorAll('script')];
+  const externos=scripts.filter(s=>s.src);
+  const bloqueantes=externos.filter(s=>!s.async&&!s.defer&&s.type!=='module');
+  const estilos=doc.querySelectorAll('link[rel="stylesheet"]').length;
   const imgs=[...doc.querySelectorAll('img')];
   const sinAlt=imgs.filter(i=>!i.getAttribute('alt')).length;
-  const titulo=doc.querySelector('title')?.textContent.trim();
-  const descripcion=doc.querySelector('meta[name="description"]')?.getAttribute('content');
+  const sinDim=imgs.filter(i=>!i.getAttribute('width')||!i.getAttribute('height')).length;
+  const sinLazy=imgs.filter(i=>i.loading!=='lazy').length;
+  const enlaces=[...doc.querySelectorAll('a[href]')];
+  const externosDom=new Set();
+  [...doc.querySelectorAll('script[src],link[href],img[src]')].forEach(el=>{try{const u=new URL(el.src||el.href,url); if(u.hostname!==host) externosDom.add(u.hostname);}catch{}});
+  const titulo=doc.querySelector('title')?.textContent.trim()||'';
+  const descripcion=doc.querySelector('meta[name="description"]')?.getAttribute('content')||'';
+  const canonical=doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
+  const og=doc.querySelector('meta[property="og:title"]');
+  const schema=doc.querySelector('script[type="application/ld+json"]');
   const viewport=doc.querySelector('meta[name="viewport"]');
   const lang=doc.documentElement.getAttribute('lang');
   const h1=doc.querySelectorAll('h1').length;
-  if(ms>2500) resta(15,'Respuesta lenta','La página tardó '+(ms/1000).toFixed(1)+' s en descargarse en esta medición.');
-  else if(ms>1200) resta(7,'Respuesta mejorable','La página tardó '+(ms/1000).toFixed(1)+' s en descargarse en esta medición.');
-  if(kb>800) resta(10,'HTML pesado','El documento pesa unos '+kb+' KB antes de imágenes y scripts.');
-  if(scripts>25) resta(10,'Exceso de scripts',scripts+' scripts detectados en el HTML.');
-  if(sinAlt) resta(Math.min(15,3*sinAlt),'Imágenes sin texto alternativo',sinAlt+' de '+imgs.length+' imágenes sin alt: barrera de accesibilidad y SEO.');
-  if(!lang) resta(8,'Falta idioma del documento','El elemento html no declara lang.');
-  if(!titulo) resta(10,'Falta título SEO','La página no tiene title.');
-  if(!descripcion) resta(8,'Falta meta descripción','Peor presentación en buscadores y al compartir enlaces.');
-  if(!viewport) resta(10,'Falta viewport móvil','La página puede verse mal en móvil.');
-  if(h1!==1) resta(5,'Estructura de encabezados',h1+' H1 detectados; lo ideal es uno claro por página.');
+  const inputs=[...doc.querySelectorAll('input,select,textarea')].filter(i=>i.type!=='hidden');
+  const sinLabel=inputs.filter(i=>!(i.id&&doc.querySelector('label[for="'+CSS.escape(i.id)+'"]'))&&!i.getAttribute('aria-label')&&!i.closest('label')).length;
+  const botonesSinTexto=[...doc.querySelectorAll('button')].filter(b=>!b.textContent.trim()&&!b.getAttribute('aria-label')).length;
+  const trackers=[];
   const bajo=html.toLowerCase();
+  [['Google Tag Manager','googletagmanager'],['Google Analytics','google-analytics'],['Meta Pixel','connect.facebook'],['Hotjar','hotjar'],['HubSpot','hubspot'],['Intercom','intercom']].forEach(([n,s])=>{if(bajo.includes(s))trackers.push(n);});
+  if(ms>4000) resta('Rendimiento',18,'Descarga lenta','La medición tardó '+(ms/1000).toFixed(1)+' s en traer la página renderizada.');
+  else if(ms>2000) resta('Rendimiento',9,'Descarga mejorable','La medición tardó '+(ms/1000).toFixed(1)+' s.');
+  if(kb>500) resta('Rendimiento',16,'HTML muy pesado',kb+' KB de HTML: hay mucho marcado/scripts inline antes de pintar.');
+  else if(kb>200) resta('Rendimiento',8,'HTML pesado',kb+' KB de HTML.');
+  if(scripts.length>40) resta('Rendimiento',14,'Exceso de scripts',scripts.length+' scripts en la página.');
+  else if(scripts.length>20) resta('Rendimiento',7,'Muchos scripts',scripts.length+' scripts en la página.');
+  if(bloqueantes.length>5) resta('Rendimiento',10,'Scripts bloqueantes',bloqueantes.length+' scripts externos sin async/defer bloquean el render.');
+  if(estilos>8) resta('Rendimiento',6,'Muchas hojas CSS',estilos+' hojas de estilo enlazadas.');
+  if(sinLazy>10) resta('Rendimiento',6,'Imágenes sin lazy loading',sinLazy+' imágenes cargan sin loading="lazy".');
+  if(externosDom.size>15) resta('Rendimiento',10,'Demasiados terceros',externosDom.size+' dominios externos: '+[...externosDom].slice(0,8).join(', ')+'...');
+  if(trackers.length>2) resta('Rendimiento',5,'Mucho tracking',trackers.join(', ')+'.');
+  if(sinAlt) resta('Accesibilidad',Math.min(25,3*sinAlt),'Imágenes sin texto alternativo',sinAlt+' de '+imgs.length+' imágenes sin alt.');
+  if(!lang) resta('Accesibilidad',12,'Falta idioma del documento','El elemento html no declara lang: los lectores de pantalla no saben cómo pronunciar.');
+  if(sinLabel) resta('Accesibilidad',Math.min(20,5*sinLabel),'Campos sin etiqueta',sinLabel+' campos de formulario sin label asociado.');
+  if(botonesSinTexto) resta('Accesibilidad',Math.min(15,5*botonesSinTexto),'Botones sin nombre accesible',botonesSinTexto+' botones sin texto ni aria-label.');
+  if(h1!==1) resta('Accesibilidad',6,'Estructura de encabezados',h1+' H1 detectados; lo ideal es uno claro por página.');
+  if(!titulo) resta('SEO',20,'Falta título','La página no tiene title.');
+  else if(titulo.length>65) resta('SEO',5,'Título largo',titulo.length+' caracteres; Google suele cortar sobre 60.');
+  if(!descripcion) resta('SEO',15,'Falta meta descripción','Peor presentación en buscadores y al compartir.');
+  else if(descripcion.length>165) resta('SEO',4,'Meta descripción larga',descripcion.length+' caracteres.');
+  if(!canonical) resta('SEO',8,'Sin canonical','Riesgo de contenido duplicado entre variantes de URL.');
+  if(!og) resta('SEO',6,'Sin Open Graph','Al compartir en redes/WhatsApp no controlas título ni imagen.');
+  if(!schema) resta('SEO',5,'Sin datos estructurados','No hay JSON-LD para resultados enriquecidos.');
+  if(!viewport) resta('SEO',12,'Falta viewport móvil','La página puede verse mal en móvil y penaliza en buscadores.');
+  const h={}; Object.entries(headers||{}).forEach(([k,v])=>h[k.toLowerCase()]=v);
+  if(Object.keys(h).length){
+    if(!h['strict-transport-security']) resta('Seguridad',15,'Sin HSTS','No fuerza HTTPS en visitas siguientes.');
+    if(!h['content-security-policy']) resta('Seguridad',15,'Sin Content-Security-Policy','Sin CSP, un XSS tiene vía libre.');
+    if(!h['x-content-type-options']) resta('Seguridad',8,'Sin X-Content-Type-Options','Riesgo de MIME sniffing.');
+    if(!h['referrer-policy']) resta('Seguridad',6,'Sin Referrer-Policy','Se puede filtrar la URL completa a terceros.');
+    if(!h['x-frame-options']&&!(h['content-security-policy']||'').includes('frame-ancestors')) resta('Seguridad',8,'Sin protección anti-iframe','Riesgo de clickjacking.');
+    if(h['set-cookie']&&!/httponly/i.test(h['set-cookie'])) resta('Seguridad',8,'Cookies sin HttpOnly','Cookies accesibles desde JavaScript.');
+    if(!h['content-encoding']) resta('Rendimiento',8,'Sin compresión','La respuesta no declara gzip/brotli.');
+    if(!h['cache-control']) resta('Rendimiento',5,'Sin Cache-Control','El navegador no sabe cuánto cachear.');
+  }
+  if(url.startsWith('http://')) resta('Seguridad',25,'Sin HTTPS','La URL auditada no usa HTTPS.');
+  if(bajo.includes('http://')&&url.startsWith('https://')) resta('Seguridad',6,'Posible contenido mixto','Hay referencias http:// dentro de una página https.');
+  if(sinDim>5) resta('Calidad técnica',8,'Imágenes sin dimensiones',sinDim+' imágenes sin width/height: saltos de layout (CLS).');
+  const inlineScripts=scripts.filter(s=>!s.src).length;
+  if(inlineScripts>15) resta('Calidad técnica',7,'Mucho JavaScript inline',inlineScripts+' scripts inline difíciles de cachear y mantener.');
   const stack=[];
   if(bajo.includes('ng-version')||bajo.includes('angular')) stack.push('Angular');
   if(bajo.includes('__next')||bajo.includes('react')) stack.push('React/Next');
   if(bajo.includes('__nuxt')||bajo.includes('vue')) stack.push('Vue/Nuxt');
   if(bajo.includes('wp-content')||bajo.includes('wordpress')) stack.push('WordPress');
-  salud=Math.max(0,salud);
-  const scores={'Salud frontend':salud,'Oportunidad de mejora':100-salud,'Peso HTML (KB)':kb,'Scripts':scripts};
-  return {scores,problemas,stack,titulo};
+  if(bajo.includes('shopify')) stack.push('Shopify');
+  const salud=Math.round(Object.values(cats).reduce((a,b)=>a+b,0)/Object.keys(cats).length);
+  problemas.sort((a,b)=>b.p-a.p);
+  const metricas={'Salud global':salud,'Peso HTML':kb+' KB','Scripts':scripts.length,'Imágenes':imgs.length,'Dominios externos':externosDom.size,'Enlaces':enlaces.length};
+  const conteoDom={};
+  [...doc.querySelectorAll('script[src],link[href],img[src]')].forEach(el=>{try{const u=new URL(el.src||el.href,url); if(u.hostname!==host) conteoDom[u.hostname]=(conteoDom[u.hostname]||0)+1;}catch{}});
+  const terceros=Object.entries(conteoDom).map(([dominio,recursos])=>({dominio,recursos})).sort((a,b)=>b.recursos-a.recursos);
+  const detalleScripts=externos.map(s=>{let dominio='';try{dominio=new URL(s.src,url).hostname;}catch{} return {src:s.src,dominio,bloqueante:!s.async&&!s.defer&&s.type!=='module'};});
+  return {cats,problemas,stack,metricas,salud,titulo,terceros,detalleScripts,trackers};
 }
 $('#form').addEventListener('submit',async e=>{
   e.preventDefault();
   const btn=$('#btn'), estado=$('#estado'), caja=$('#informe');
   let url; try{url=normaliza($('#dominio').value);}catch{estado.textContent='Ese dominio no parece válido. Prueba con ejemplo.com';return;}
   btn.disabled=true; caja.classList.add('hidden'); caja.innerHTML='';
-  estado.textContent='Auditando '+url+' en vivo…';
+  estado.textContent='Auditando '+url+' en profundidad: rendimiento, accesibilidad, SEO, seguridad y terceros…';
   try{
-    const {html,ms}=await traer(url);
-    const {scores,problemas,stack}=analizar(url,html,ms);
-    const puntos=problemas.map(p=>'- '+p.titulo+': '+p.detalle);
+    const datos=await traer(url);
+    const r=analizar(url,datos);
+    const origen=new URL(url).origin;
+    const [robots,sitemap]=await Promise.all([existe(origen+'/robots.txt'),existe(origen+'/sitemap.xml')]);
+    if(!robots) r.problemas.push({cat:'SEO',titulo:'Sin robots.txt accesible',detalle:'No se encontró /robots.txt.',p:4});
+    if(!sitemap) r.problemas.push({cat:'SEO',titulo:'Sin sitemap.xml accesible',detalle:'No se encontró /sitemap.xml.',p:4});
+    const puntos=r.problemas.slice(0,15).map(p=>'- ['+p.cat+'] '+p.titulo+': '+p.detalle);
     const asunto='Auditoría frontend exprés para '+new URL(url).hostname;
     const cuerpo=['Hola Manuel,','',
       'Quiero pedir la auditoría frontend completa en 48 horas (490 €) para '+url+'.','',
       'Informe en vivo generado en tu web:',
-      '- Salud frontend: '+scores['Salud frontend']+'/100',
-      '- Oportunidad de mejora: '+scores['Oportunidad de mejora']+'/100',
-      ...(stack.length?['- Stack detectado: '+stack.join(', ')]:[]),'',
+      '- Salud global: '+r.salud+'/100',
+      ...Object.entries(r.cats).map(([k,v])=>'- '+k+': '+v+'/100'),
+      ...(r.stack.length?['- Stack detectado: '+r.stack.join(', ')]:[]),'',
       'Puntos a tratar:',
       ...(puntos.length?puntos:['- Revisión completa de rendimiento, accesibilidad, arquitectura y deuda técnica.']),'',
       'Gracias.'].join('\n');
     const mailto='mailto:manuferrer094@gmail.com?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo);
+    const shot=datos.meta&&datos.meta.screenshot&&datos.meta.screenshot.url;
     caja.innerHTML=
       '<h3>Informe en vivo de '+esc(new URL(url).hostname)+'</h3>'+
-      '<div class="scores">'+Object.entries(scores).map(([k,v])=>'<div class="score"><b class="'+(k.includes('Salud')?clase(v):'')+'">'+v+'</b>'+esc(k)+'</div>').join('')+'</div>'+
-      (stack.length?'<p><strong>Stack detectado:</strong> '+esc(stack.join(', '))+'</p>':'')+
-      '<h4>Problemas priorizados</h4>'+
-      (problemas.length?'<ul>'+problemas.map(p=>'<li><strong>'+esc(p.titulo)+'</strong> — '+esc(p.detalle)+'</li>').join('')+'</ul>':'<p>Sin problemas evidentes en la medición automática. La auditoría completa revisaría arquitectura, código y accesibilidad manual.</p>')+
-      '<p class="muted">Medición automática en tu navegador sobre la página pública. La auditoría de pago añade criterio senior: arquitectura, deuda técnica, testing y plan de arreglo.</p>'+
+      (shot?'<img src="'+esc(shot)+'" alt="Captura de '+esc(new URL(url).hostname)+'" style="width:100%;border-radius:12px;border:1px solid var(--line)">':'')+
+      '<div class="scores">'+Object.entries(r.cats).map(([k,v])=>'<div class="score"><b class="'+clase(v)+'">'+v+'</b>'+esc(k)+'</div>').join('')+'</div>'+
+      '<p>'+Object.entries(r.metricas).map(([k,v])=>'<strong>'+esc(k)+':</strong> '+esc(v)).join(' · ')+'</p>'+
+      (r.stack.length?'<p><strong>Stack detectado:</strong> '+esc(r.stack.join(', '))+'</p>':'')+
+      '<h4>Semáforo por área</h4><div class="grafica">'+Object.entries(r.cats).map(([k,v])=>'<div class="fila"><span><span class="semaforo '+(v>=90?'verde':v>=50?'ambar':'rojo')+'"></span>'+esc(k)+'</span><span class="barra"><i style="width:'+v+'%;background:'+(v>=90?'#22c55e':v>=50?'#f59e0b':'#ef4444')+'"></i></span><strong>'+v+'</strong></div>').join('')+'</div>'+
+      '<h4>Hallazgos con semáforo</h4>'+(r.problemas.length?'<table><thead><tr><th>Estado</th><th>Área</th><th>Hallazgo</th><th>Evidencia</th></tr></thead><tbody>'+r.problemas.map(p=>'<tr><td><span class="semaforo '+(p.p>=12?'rojo':p.p>=6?'ambar':'verde')+'"></span>'+(p.p>=12?'Crítico':p.p>=6?'Importante':'Menor')+'</td><td>'+esc(p.cat)+'</td><td><strong>'+esc(p.titulo)+'</strong></td><td>'+esc(p.detalle)+'</td></tr>').join('')+'</tbody></table>':'<p><span class="semaforo verde"></span>Sin hallazgos críticos en la medición automática.</p>')+
+      '<h4>Terceros que cargan en tu web ('+r.terceros.length+')</h4>'+(r.terceros.length?'<table><thead><tr><th>Estado</th><th>Dominio externo</th><th>Recursos</th></tr></thead><tbody>'+r.terceros.slice(0,20).map(x=>'<tr><td><span class="semaforo '+(x.recursos>=10?'rojo':x.recursos>=4?'ambar':'verde')+'"></span>'+(x.recursos>=10?'Crítico':x.recursos>=4?'Vigilar':'OK')+'</td><td>'+esc(x.dominio)+'</td><td>'+x.recursos+'</td></tr>').join('')+'</tbody></table>':'<p><span class="semaforo verde"></span>Sin dominios externos detectados.</p>')+
+      '<h4>Scripts externos ('+r.detalleScripts.length+')</h4>'+(r.detalleScripts.length?'<table><thead><tr><th>Estado</th><th>Dominio</th><th>Script</th></tr></thead><tbody>'+r.detalleScripts.slice(0,30).map(s=>'<tr><td><span class="semaforo '+(s.bloqueante?'rojo':'verde')+'"></span>'+(s.bloqueante?'Bloqueante':'OK')+'</td><td>'+esc(s.dominio)+'</td><td style="word-break:break-all">'+esc(s.src)+'</td></tr>').join('')+'</tbody></table>':'<p>Sin scripts externos.</p>')+
+      '<h4>Problemas priorizados ('+r.problemas.length+')</h4>'+
+      (r.problemas.length?'<ul>'+r.problemas.map(p=>'<li><strong>['+esc(p.cat)+'] '+esc(p.titulo)+'</strong> — '+esc(p.detalle)+'</li>').join('')+'</ul>':'<p>Sin problemas evidentes en la medición automática.</p>')+
+      '<p class="muted">Medición automática sobre la página pública renderizada. La auditoría de pago añade código, arquitectura, accesibilidad manual, Core Web Vitals reales y plan de arreglo priorizado.</p>'+
       '<div class="acciones"><a class="button" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=manuferrer094@gmail.com&su='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo)+'">Pedir auditoría</a>'+
       '<a class="button secundario" href="'+mailto+'">Cliente de correo</a>'+
       '<button type="button" class="secundario" id="copiar">Copiar texto del correo</button></div>'+
@@ -157,7 +229,7 @@ $('#form').addEventListener('submit',async e=>{
     estado.textContent='Informe listo. El botón Pedir auditoría abre Gmail con los puntos ya escritos.';
   }catch(err){
     estado.textContent='No pude leer ese dominio desde el navegador: puede bloquear bots o no responder. Aun así puedes pedir la auditoría y lo reviso manualmente.';
-    caja.innerHTML='<a class="button" href="mailto:manuferrer094@gmail.com?subject='+encodeURIComponent('Auditoría frontend exprés para '+url)+'&body='+encodeURIComponent('Hola Manuel,\n\nQuiero pedir la auditoría frontend completa en 48 horas (490 €) para '+url+'.\n\nPuntos a tratar:\n- Rendimiento\n- Accesibilidad\n- Arquitectura y deuda técnica\n\nGracias.')+'">Pedir auditoría</a>';
+    caja.innerHTML='<a class="button" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=manuferrer094@gmail.com&su='+encodeURIComponent('Auditoría frontend exprés para '+url)+'&body='+encodeURIComponent('Hola Manuel,\n\nQuiero pedir la auditoría frontend completa en 48 horas (490 €) para '+url+'.\n\nPuntos a tratar:\n- Rendimiento\n- Accesibilidad\n- Arquitectura y deuda técnica\n\nGracias.')+'">Pedir auditoría</a>';
     caja.classList.remove('hidden');
   }finally{btn.disabled=false;}
 });
