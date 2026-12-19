@@ -4,46 +4,157 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auditoría frontend exprés en 48 horas — Manuel Ferrer</title>
-<meta name="description" content="Auditoría frontend exprés: rendimiento, accesibilidad, arquitectura y plan de acción priorizado en 48 horas. Precio cerrado: 490 €.">
+<meta name="description" content="Mete tu dominio y genera en vivo un informe frontend: rendimiento, accesibilidad, SEO y plan de acción. Auditoría completa en 48 horas por 490 €.">
 <style>
-:root{color-scheme:light dark;--bg:#0b1220;--card:#111a2e;--text:#eef2ff;--muted:#aab6d3;--accent:#7dd3fc;--line:#24314f}
+:root{color-scheme:light dark;--bg:#0b1220;--card:#111a2e;--text:#eef2ff;--muted:#aab6d3;--accent:#7dd3fc;--line:#24314f;--bad:#fca5a5;--ok:#86efac;--warn:#fde68a}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-main{max-width:880px;margin:0 auto;padding:48px 20px 72px}
+main{max-width:920px;margin:0 auto;padding:48px 20px 72px}
 h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:0 0 16px}
-.lead{font-size:1.2rem;color:var(--muted);max-width:42rem}
+.lead{font-size:1.2rem;color:var(--muted);max-width:44rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:24px 0}
 .price{font-size:2.2rem;font-weight:800}.muted{color:var(--muted)}
-ul{padding-left:1.2rem}li{margin:.45rem 0}
-a.button{display:inline-block;background:var(--accent);color:#082f49;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:999px;margin-top:12px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+input{flex:1 1 280px;padding:14px 16px;border-radius:999px;border:1px solid var(--line);background:#0b1220;color:var(--text);font-size:1rem}
+button,.button{display:inline-block;background:var(--accent);color:#082f49;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:999px;border:0;cursor:pointer;font-size:1rem}
+button[disabled]{opacity:.55;cursor:wait}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.score{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.score b{font-size:2rem;display:block}.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}
+ul{padding-left:1.2rem}li{margin:.45rem 0}
+#estado{min-height:1.6em}.hidden{display:none}
 footer{color:var(--muted);font-size:.95rem;margin-top:40px}
 </style>
 </head>
 <body>
 <main>
 <p class="muted">Manuel Ferrer García · Senior Frontend Developer &amp; Frontend Tech Lead</p>
-<h1>Tu frontend, auditado en 48 horas.</h1>
-<p class="lead">Rendimiento, accesibilidad, arquitectura y deuda técnica convertidos en un plan de acción claro: qué arreglar primero, por qué importa y cuánto cuesta no hacerlo.</p>
+<h1>Tu frontend, auditado en vivo.</h1>
+<p class="lead">Mete tu dominio y construyo al momento un informe con rendimiento, accesibilidad, SEO y problemas priorizados. Si quieres el arreglo, la auditoría completa llega en 48 horas.</p>
+
+<section class="card" aria-labelledby="auditar">
+<h2 id="auditar">Genera tu informe ahora</h2>
+<form id="form">
+<label class="hidden" for="dominio">Dominio</label>
+<input id="dominio" name="dominio" inputmode="url" autocomplete="url" placeholder="ejemplo.com" required>
+<button id="btn" type="submit">Auditar dominio</button>
+</form>
+<p id="estado" class="muted" role="status"></p>
+<div id="informe" class="hidden"></div>
+</section>
 
 <section class="card">
-<div class="price">490 € <span class="muted" style="font-size:1rem">precio cerrado</span></div>
+<div class="price">490 € <span class="muted" style="font-size:1rem">auditoría completa, precio cerrado</span></div>
 <ul>
 <li>Informe priorizado de rendimiento y Core Web Vitals.</li>
 <li>Accesibilidad WCAG: barreras reales para usuarios y riesgo legal.</li>
 <li>Arquitectura frontend: Angular, React, Vue, microfrontends y design systems.</li>
 <li>Testing, calidad y código generado por IA bajo criterio senior.</li>
-<li>Plan de acción en tres horizontes: esta semana, este mes, este trimestre.</li>
+<li>Plan de acción: esta semana, este mes, este trimestre.</li>
 </ul>
-<a class="button" href="mailto:manuferrer094@gmail.com?subject=Auditor%C3%ADa%20frontend%20expr%C3%A9s">Pedir auditoría</a>
 </section>
 
 <div class="grid">
-<section class="card"><h2>Para quién</h2><p class="muted">Empresas con producto web Angular, React o Vue que va lento, inaccesible o difícil de mantener, y equipos que han perdido a su referente frontend.</p></section>
-<section class="card"><h2>Qué recibes</h2><p class="muted">Informe claro, sin humo: problemas, impacto en negocio, arreglo recomendado y orden de prioridad. Listo para decidir.</p></section>
+<section class="card"><h2>Para quién</h2><p class="muted">Empresas con producto web Angular, React o Vue que va lento, inaccesible o difícil de mantener.</p></section>
+<section class="card"><h2>Qué recibes</h2><p class="muted">Informe claro, sin humo: problemas, impacto en negocio, arreglo recomendado y orden de prioridad.</p></section>
 <section class="card"><h2>Y después</h2><p class="muted">Si quieres, arreglo lo crítico o actúo como Tech Lead fraccional unas horas por semana.</p></section>
 </div>
 
 <footer>Valencia, España · Remoto · manuferrer094@gmail.com</footer>
 </main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function normaliza(v){v=v.trim(); if(!/^https?:\/\//i.test(v)) v='https://'+v; return new URL(v).href;}
+function clase(n){return n>=90?'ok':n>=50?'warn':'bad';}
+async function traer(url){
+  const vias=[
+    'https://cors.eu.org/'+url,
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
+    'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)
+  ];
+  let ultimo;
+  for(const via of vias){
+    try{
+      const t0=performance.now();
+      const r=await fetch(via);
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const html=await r.text();
+      return {html,ms:performance.now()-t0};
+    }catch(e){ultimo=e;}
+  }
+  throw ultimo||new Error('sin respuesta');
+}
+function analizar(url,html,ms){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const problemas=[]; let salud=100;
+  const resta=(p,titulo,detalle)=>{salud-=p;problemas.push({titulo,detalle});};
+  const kb=Math.round(new Blob([html]).size/1024);
+  const scripts=doc.querySelectorAll('script').length;
+  const imgs=[...doc.querySelectorAll('img')];
+  const sinAlt=imgs.filter(i=>!i.getAttribute('alt')).length;
+  const titulo=doc.querySelector('title')?.textContent.trim();
+  const descripcion=doc.querySelector('meta[name="description"]')?.getAttribute('content');
+  const viewport=doc.querySelector('meta[name="viewport"]');
+  const lang=doc.documentElement.getAttribute('lang');
+  const h1=doc.querySelectorAll('h1').length;
+  if(ms>2500) resta(15,'Respuesta lenta','La página tardó '+(ms/1000).toFixed(1)+' s en descargarse en esta medición.');
+  else if(ms>1200) resta(7,'Respuesta mejorable','La página tardó '+(ms/1000).toFixed(1)+' s en descargarse en esta medición.');
+  if(kb>800) resta(10,'HTML pesado','El documento pesa unos '+kb+' KB antes de imágenes y scripts.');
+  if(scripts>25) resta(10,'Exceso de scripts',scripts+' scripts detectados en el HTML.');
+  if(sinAlt) resta(Math.min(15,3*sinAlt),'Imágenes sin texto alternativo',sinAlt+' de '+imgs.length+' imágenes sin alt: barrera de accesibilidad y SEO.');
+  if(!lang) resta(8,'Falta idioma del documento','El elemento html no declara lang.');
+  if(!titulo) resta(10,'Falta título SEO','La página no tiene title.');
+  if(!descripcion) resta(8,'Falta meta descripción','Peor presentación en buscadores y al compartir enlaces.');
+  if(!viewport) resta(10,'Falta viewport móvil','La página puede verse mal en móvil.');
+  if(h1!==1) resta(5,'Estructura de encabezados',h1+' H1 detectados; lo ideal es uno claro por página.');
+  const bajo=html.toLowerCase();
+  const stack=[];
+  if(bajo.includes('ng-version')||bajo.includes('angular')) stack.push('Angular');
+  if(bajo.includes('__next')||bajo.includes('react')) stack.push('React/Next');
+  if(bajo.includes('__nuxt')||bajo.includes('vue')) stack.push('Vue/Nuxt');
+  if(bajo.includes('wp-content')||bajo.includes('wordpress')) stack.push('WordPress');
+  salud=Math.max(0,salud);
+  const scores={'Salud frontend':salud,'Oportunidad de mejora':100-salud,'Peso HTML (KB)':kb,'Scripts':scripts};
+  return {scores,problemas,stack,titulo};
+}
+$('#form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=$('#btn'), estado=$('#estado'), caja=$('#informe');
+  let url; try{url=normaliza($('#dominio').value);}catch{estado.textContent='Ese dominio no parece válido. Prueba con ejemplo.com';return;}
+  btn.disabled=true; caja.classList.add('hidden'); caja.innerHTML='';
+  estado.textContent='Auditando '+url+' en vivo…';
+  try{
+    const {html,ms}=await traer(url);
+    const {scores,problemas,stack}=analizar(url,html,ms);
+    const puntos=problemas.map(p=>'- '+p.titulo+': '+p.detalle);
+    const asunto='Auditoría frontend exprés para '+new URL(url).hostname;
+    const cuerpo=['Hola Manuel,','',
+      'Quiero pedir la auditoría frontend completa en 48 horas (490 €) para '+url+'.','',
+      'Informe en vivo generado en tu web:',
+      '- Salud frontend: '+scores['Salud frontend']+'/100',
+      '- Oportunidad de mejora: '+scores['Oportunidad de mejora']+'/100',
+      ...(stack.length?['- Stack detectado: '+stack.join(', ')]:[]),'',
+      'Puntos a tratar:',
+      ...(puntos.length?puntos:['- Revisión completa de rendimiento, accesibilidad, arquitectura y deuda técnica.']),'',
+      'Gracias.'].join('\n');
+    const mailto='mailto:manuferrer094@gmail.com?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo);
+    caja.innerHTML=
+      '<h3>Informe en vivo de '+esc(new URL(url).hostname)+'</h3>'+
+      '<div class="scores">'+Object.entries(scores).map(([k,v])=>'<div class="score"><b class="'+(k.includes('Salud')?clase(v):'')+'">'+v+'</b>'+esc(k)+'</div>').join('')+'</div>'+
+      (stack.length?'<p><strong>Stack detectado:</strong> '+esc(stack.join(', '))+'</p>':'')+
+      '<h4>Problemas priorizados</h4>'+
+      (problemas.length?'<ul>'+problemas.map(p=>'<li><strong>'+esc(p.titulo)+'</strong> — '+esc(p.detalle)+'</li>').join('')+'</ul>':'<p>Sin problemas evidentes en la medición automática. La auditoría completa revisaría arquitectura, código y accesibilidad manual.</p>')+
+      '<p class="muted">Medición automática en tu navegador sobre la página pública. La auditoría de pago añade criterio senior: arquitectura, deuda técnica, testing y plan de arreglo.</p>'+
+      '<a class="button" href="'+mailto+'">Pedir auditoría</a>';
+    caja.classList.remove('hidden');
+    estado.textContent='Informe listo. El botón Pedir auditoría abre tu correo con los puntos ya escritos.';
+  }catch(err){
+    estado.textContent='No pude leer ese dominio desde el navegador: puede bloquear bots o no responder. Aun así puedes pedir la auditoría y lo reviso manualmente.';
+    caja.innerHTML='<a class="button" href="mailto:manuferrer094@gmail.com?subject='+encodeURIComponent('Auditoría frontend exprés para '+url)+'&body='+encodeURIComponent('Hola Manuel,\n\nQuiero pedir la auditoría frontend completa en 48 horas (490 €) para '+url+'.\n\nPuntos a tratar:\n- Rendimiento\n- Accesibilidad\n- Arquitectura y deuda técnica\n\nGracias.')+'">Pedir auditoría</a>';
+    caja.classList.remove('hidden');
+  }finally{btn.disabled=false;}
+});
+</script>
 </body>
 </html>
