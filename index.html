@@ -12,7 +12,7 @@
 body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
 main{max-width:1120px;margin:0 auto;padding:0 32px 72px}
 nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 36px;flex-wrap:wrap;border-bottom:1px solid #E5E9E4}
-.logo{font-family:'Afacad Flux',sans-serif;font-weight:700;font-size:1.35rem;display:flex;align-items:center;gap:10px}
+.logo{text-decoration:none;color:var(--text);font-family:'Afacad Flux',sans-serif;font-weight:700;font-size:1.35rem;display:flex;align-items:center;gap:10px}
 .logo::before{content:"∿";display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#00543A;color:#fff;font-size:1.4rem}
 .logo span{color:#0D6E4E}
 nav a{color:var(--muted);text-decoration:none;font-weight:600}nav a:hover{color:#00543A}
@@ -68,16 +68,16 @@ footer{color:var(--muted);margin-top:46px;border-top:1px solid #E5E9E4;padding-t
 </head>
 <body>
 <main>
-<nav><div class="logo">Manuel <span>Ferrer</span></div><div><a href="sobre-mi.html">Sobre mí</a> &nbsp; <a href="https://manuelferrer.vercel.app/" target="_blank" rel="noopener">Portafolio</a></div></nav>
+<nav><a class="logo" href="./" aria-label="Manuel Ferrer, ir a la home">Manuel <span>Ferrer</span></a><div><a href="sobre-mi.html">Sobre mí</a> &nbsp; <a href="https://manuelferrer.vercel.app/" target="_blank" rel="noopener">Portafolio</a></div></nav>
 <span class="eyebrow"><span class="punto"></span> Informe gratuito en vivo · Sin registro · 60 segundos</span>
 <h1>Diagnóstico técnico real para tu web <em>en segundos</em></h1>
 <p class="lead">Introduce cualquier URL y obtén una lectura clara de rendimiento, SEO técnico, accesibilidad y seguridad, con criterio de ingeniería senior.</p>
-<div class="marcas"><span class="marca">Ferrovial</span><span class="marca">Repsol</span><span class="marca">Acciona</span><span class="marca">Telefónica</span><span class="marca">QBE</span><span class="marca">Seattle Aquarium</span><span class="marca">CNA</span><span class="marca">Travelzoo</span></div>
-<p class="muted">Más de 7 años como Senior Frontend Developer &amp; Frontend Tech Lead en proyectos enterprise internacionales. <a href="sobre-mi.html">Conoce quién va a arreglar tu web →</a></p>
+<div class="marcas"><span class="marca" style="background:#007A33;border-color:#007A33;color:#fff">Ferrovial</span><span class="marca" style="background:#E35205;border-color:#E35205;color:#fff">Repsol</span><span class="marca" style="background:#E2001A;border-color:#E2001A;color:#fff">Acciona</span><span class="marca" style="background:#019DF4;border-color:#019DF4;color:#fff">Telefónica</span><span class="marca" style="background:#003DA5;border-color:#003DA5;color:#fff">QBE</span><span class="marca" style="background:#0077A8;border-color:#0077A8;color:#fff">Seattle Aquarium</span><span class="marca" style="background:#005EB8;border-color:#005EB8;color:#fff">CNA</span><span class="marca" style="background:#E31837;border-color:#E31837;color:#fff">Travelzoo</span></div>
+<p class="muted">7 años arreglando frontends que mueven dinero. <a href="sobre-mi.html">Conoce quién va a arreglar tu web →</a></p>
 
 <section class="card hero-card" aria-labelledby="auditar">
 <h2 id="auditar">Genera tu informe ahora</h2>
-<p class="muted">Analizamos la página pública renderizada: velocidad, scripts de terceros, accesibilidad, SEO, cabeceras de seguridad y deuda técnica visible.</p>
+<p class="muted">Velocidad. Accesibilidad. SEO. Seguridad. Deuda. Todo lo que te cuesta clientes, en un informe.</p>
 <form id="form">
 <label class="hidden" for="dominio">Dominio</label>
 <input id="dominio" name="dominio" inputmode="url" autocomplete="url" placeholder="tuempresa.com" required>
@@ -90,37 +90,37 @@ footer{color:var(--muted);margin-top:46px;border-top:1px solid #E5E9E4;padding-t
 <section class="card">
 <h2>Cómo funciona</h2>
 <div class="pasos">
-<div class="paso"><h3>Mete tu dominio</h3><p class="muted">Sin registro, sin instalar nada y sin dar acceso a tu código.</p></div>
-<div class="paso"><h3>Lee el semáforo</h3><p class="muted">Crítico, importante o menor, con tablas de terceros y scripts bloqueantes.</p></div>
-<div class="paso"><h3>Pide el arreglo</h3><p class="muted">Un clic abre el correo con los puntos a tratar ya escritos.</p></div>
+<div class="paso"><h3>Mete tu dominio</h3><p class="muted">Sin registro. Sin acceso a tu código.</p></div>
+<div class="paso"><h3>Lee el semáforo</h3><p class="muted">Lo crítico en rojo. Sin rodeos.</p></div>
+<div class="paso"><h3>Pide el arreglo</h3><p class="muted">Un clic. El correo ya va escrito.</p></div>
 </div>
 </section>
 
 <div class="grid">
-<section class="card"><h2>Velocidad que vende</h2><p class="muted">Cada script de terceros y cada imagen pesada es un cliente esperando. Detectamos qué bloquea tu primera pantalla.</p></section>
-<section class="card"><h2>Accesibilidad y riesgo legal</h2><p class="muted">En Europa la accesibilidad ya es obligación para muchos negocios. Vemos barreras reales para tus usuarios.</p></section>
-<section class="card"><h2>Confianza y seguridad</h2><p class="muted">Cabeceras, cookies y contenido mixto: lo que un cliente técnico o un auditor miraría antes de confiar.</p></section>
+<section class="card"><h2>Velocidad que vende</h2><p class="muted">Cada segundo de espera es un cliente que se va.</p></section>
+<section class="card"><h2>Accesibilidad y riesgo legal</h2><p class="muted">En Europa ya no es opcional. Es ley y es mercado.</p></section>
+<section class="card"><h2>Confianza y seguridad</h2><p class="muted">Lo que mira quien decide si confía en ti.</p></section>
 </div>
 
 <section class="card">
 <div class="price">490 €</div>
 <h2>Auditoría completa en 48 horas</h2>
-<p class="muted">Precio cerrado. Informe priorizado con impacto en negocio, plan esta semana / este mes / este trimestre y criterio senior sobre arquitectura Angular, React o Vue, microfrontends, design systems, testing y código generado por IA.</p>
+<p class="muted">48 horas. Precio cerrado. Plan por impacto: esta semana, este mes, este trimestre.</p>
 <ul>
-<li>Rendimiento y Core Web Vitals con plan de arreglo.</li>
-<li>Accesibilidad WCAG: barreras reales y riesgo legal.</li>
-<li>Arquitectura y deuda técnica que encarece cada cambio.</li>
-<li>Qué arreglar primero, qué puede esperar y qué no tocar.</li>
+<li>Qué frena tus ventas y cómo soltarlo.</li>
+<li>Accesibilidad WCAG y riesgo legal, claros.</li>
+<li>La deuda que encarece cada cambio.</li>
+<li>Qué tocar primero. Qué no tocar nunca.</li>
 </ul>
 <div class="acciones"><a class="button" href="#auditar">Empezar por el informe gratis</a><a class="button secundario" href="sobre-mi.html">Ver mi perfil completo</a></div>
 </section>
 
 <section class="card">
 <h2>Preguntas frecuentes</h2>
-<details><summary>¿El informe gratuito es de verdad gratis?</summary><p class="muted">Sí. Sin registro y sin compromiso. Si el informe te duele, tú decides si pides la auditoría completa.</p></details>
-<details><summary>¿Necesitas acceso a mi código?</summary><p class="muted">Para el informe en vivo, no: analizamos tu página pública. La auditoría de pago puede profundizar en arquitectura y código si tú lo autorizas.</p></details>
-<details><summary>¿Qué recibo en 48 horas?</summary><p class="muted">Un informe claro y priorizado: problemas, evidencia, impacto en negocio, arreglo recomendado y orden de actuación.</p></details>
-<details><summary>¿Y si mi web es Angular, React o Vue?</summary><p class="muted">Es mi especialidad: más de 7 años con Angular, React y Vue en entornos enterprise, microfrontends y design systems.</p></details>
+<details><summary>¿El informe gratuito es de verdad gratis?</summary><p class="muted">Sí. Sin registro. Sin compromiso.</p></details>
+<details><summary>¿Necesitas acceso a mi código?</summary><p class="muted">No. Solo tu página pública.</p></details>
+<details><summary>¿Qué recibo en 48 horas?</summary><p class="muted">Problemas, evidencia, impacto y orden de arreglo. Nada más. Nada menos.</p></details>
+<details><summary>¿Y si mi web es Angular, React o Vue?</summary><p class="muted">Es mi casa: Angular, React y Vue enterprise desde 2019.</p></details>
 </section>
 <footer>Manuel Ferrer García · Senior Frontend Developer &amp; Frontend Tech Lead · Valencia, España · Remoto · manuferrer094@gmail.com · <a href="sobre-mi.html">Sobre mí</a></footer>
 </main>

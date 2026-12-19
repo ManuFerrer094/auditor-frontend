@@ -12,7 +12,7 @@
 body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
 main{max-width:1120px;margin:0 auto;padding:0 32px 72px}
 nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 36px;flex-wrap:wrap;border-bottom:1px solid #E5E9E4}
-.logo{font-family:'Afacad Flux',sans-serif;font-weight:700;font-size:1.35rem;display:flex;align-items:center;gap:10px}
+.logo{text-decoration:none;color:var(--text);font-family:'Afacad Flux',sans-serif;font-weight:700;font-size:1.35rem;display:flex;align-items:center;gap:10px}
 .logo::before{content:"∿";display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#00543A;color:#fff;font-size:1.4rem}
 .logo span{color:#0D6E4E}
 nav a{color:var(--muted);text-decoration:none;font-weight:600}nav a:hover{color:#00543A}
@@ -69,7 +69,7 @@ footer{color:var(--muted);margin-top:46px;border-top:1px solid #E5E9E4;padding-t
 </head>
 <body>
 <main>
-<nav><div class="logo">Manuel <span>Ferrer</span></div><div><a href="./">Auditoría gratuita</a> &nbsp; <a href="https://manuelferrer.vercel.app/" target="_blank" rel="noopener">Portafolio</a></div></nav>
+<nav><a class="logo" href="./" aria-label="Manuel Ferrer, ir a la home">Manuel <span>Ferrer</span></a><div><a href="./">Auditoría gratuita</a> &nbsp; <a href="https://manuelferrer.vercel.app/" target="_blank" rel="noopener">Portafolio</a></div></nav>
 <section class="hero">
 <div>
 <span class="eyebrow"><span class="punto"></span> Valencia, España · Remoto · Inglés B2 profesional</span>
@@ -86,17 +86,17 @@ footer{color:var(--muted);margin-top:46px;border-top:1px solid #E5E9E4;padding-t
 <section class="card">
 <h2>Por qué soy el perfil ideal para arreglar tu web</h2>
 <div class="grid">
-<div><h3>Rendimiento con números</h3><p class="muted">He implementado arquitecturas modulares y asistentes de IA conversacional con mejoras de rendimiento cuantificables en clientes corporativos.</p></div>
-<div><h3>Accesibilidad de verdad</h3><p class="muted">Interfaces que cumplen estándares WCAG, incluso AAA, sin sacrificar velocidad ni diseño. Menos barreras para tus usuarios y menos riesgo legal.</p></div>
-<div><h3>Arquitectura que escala</h3><p class="muted">Microfrontends con Module Federation, monorepos Nx y design systems con Storybook: tu web deja de ser un castillo de naipes.</p></div>
-<div><h3>Criterio senior, no solo código</h3><p class="muted">Coordino equipos frontend: planificación, alcance, revisión técnica y desbloqueo de entregas. Te digo qué arreglar primero y qué puede esperar.</p></div>
+<div><h3>Rendimiento con números</h3><p class="muted">Mejoras medibles en clientes que no perdonan una web lenta.</p></div>
+<div><h3>Accesibilidad de verdad</h3><p class="muted">WCAG incluso AAA. Más usuarios dentro. Menos riesgo fuera.</p></div>
+<div><h3>Arquitectura que escala</h3><p class="muted">Microfrontends, Nx y design systems. Tu web deja de ser un castillo de naipes.</p></div>
+<div><h3>Criterio senior, no solo código</h3><p class="muted">Coordino equipos y desbloqueo entregas. Sé qué arreglar primero.</p></div>
 </div>
 </section>
 
 <section class="card">
 <h2>Marcas y clientes con los que he trabajado</h2>
-<div class="marcas"><span class="marca">Ferrovial</span><span class="marca">Repsol</span><span class="marca">Acciona</span><span class="marca">Telefónica</span><span class="marca">QBE</span><span class="marca">Seattle Aquarium</span><span class="marca">CNA</span><span class="marca">Travelzoo</span><span class="marca">MediaPro</span><span class="marca">Talgo</span><span class="marca">IndesIA</span></div>
-<p class="muted">Impulsando proyectos para marcas internacionales en entornos enterprise de alta escalabilidad.</p>
+<div class="marcas"><span class="marca" style="background:#007A33;border-color:#007A33;color:#fff">Ferrovial</span><span class="marca" style="background:#E35205;border-color:#E35205;color:#fff">Repsol</span><span class="marca" style="background:#E2001A;border-color:#E2001A;color:#fff">Acciona</span><span class="marca" style="background:#019DF4;border-color:#019DF4;color:#fff">Telefónica</span><span class="marca" style="background:#003DA5;border-color:#003DA5;color:#fff">QBE</span><span class="marca" style="background:#0077A8;border-color:#0077A8;color:#fff">Seattle Aquarium</span><span class="marca" style="background:#005EB8;border-color:#005EB8;color:#fff">CNA</span><span class="marca" style="background:#E31837;border-color:#E31837;color:#fff">Travelzoo</span><span class="marca" style="background:#000000;border-color:#000000;color:#fff">MediaPro</span><span class="marca" style="background:#C8102E;border-color:#C8102E;color:#fff">Talgo</span><span class="marca" style="background:#6C2BD9;border-color:#6C2BD9;color:#fff">IndesIA</span></div>
+<p class="muted">Enterprise internacional. Escala real.</p>
 </section>
 
 <section class="card">
@@ -129,7 +129,7 @@ footer{color:var(--muted);margin-top:46px;border-top:1px solid #E5E9E4;padding-t
 
 <section class="card">
 <h2>Cómo trabajo</h2>
-<p class="muted">Comunicación efectiva, trabajo en equipo, resolución de problemas, adaptabilidad, orientación a resultados y proactividad. Me muevo con fluidez entre diseño y código, colaborando con equipos UI/UX en Figma, y traduzco problemas técnicos a impacto de negocio: clientes que se van, riesgo legal o costes de mantenimiento.</p>
+<p class="muted">Traduzco técnica a negocio: clientes, riesgo y coste. Sin humo.</p>
 <h2>Formación</h2>
 <ul>
 <li>Marketing Digital — The Power MBA (2023)</li>
@@ -140,7 +140,7 @@ footer{color:var(--muted);margin-top:46px;border-top:1px solid #E5E9E4;padding-t
 
 <section class="card">
 <h2>¿Hablamos de tu web?</h2>
-<p class="muted">Empieza por la auditoría gratuita en vivo. Si el informe te duele, la auditoría completa en 48 horas cuesta 490 €, precio cerrado, con plan de arreglo priorizado.</p>
+<p class="muted">Informe gratis ahora. Auditoría completa en 48 horas: 490 €, precio cerrado. Tú decides con datos.</p>
 <div class="acciones">
 <a class="button" href="./">Generar mi informe gratis</a>
 <a class="button secundario" href="https://mail.google.com/mail/?view=cm&fs=1&to=manuferrer094@gmail.com&su=Auditor%C3%ADa%20frontend%20expr%C3%A9s" target="_blank" rel="noopener">Escribir a Manuel</a>
