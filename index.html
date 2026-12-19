@@ -69,6 +69,7 @@ function normaliza(v){v=v.trim(); if(!/^https?:\/\//i.test(v)) v='https://'+v; r
 function clase(n){return n>=90?'ok':n>=50?'warn':'bad';}
 async function traer(url){
   const intentos=[
+    async()=>{const r=await fetch('https://api.microlink.io?url='+encodeURIComponent(url)+'&meta=false&data.html.selector=html&data.html.type=html'); if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json(); const h=j.data&&j.data.html; if(!h) throw new Error('sin contenido'); return h.startsWith('<head')?'<html>'+h+'</html>':h;},
     async()=>{const r=await fetch('https://api.allorigins.win/get?url='+encodeURIComponent(url)); if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json(); if(!j.contents) throw new Error('sin contenido'); return j.contents;},
     async()=>{const r=await fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)); if(!r.ok) throw new Error('HTTP '+r.status); return await r.text();},
     async()=>{const r=await fetch('https://cors.eu.org/'+url); if(!r.ok) throw new Error('HTTP '+r.status); return await r.text();},
