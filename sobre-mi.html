@@ -6,69 +6,74 @@
 <title>Sobre mí — Manuel Ferrer, Senior Frontend Developer</title>
 <meta name="description" content="Manuel Ferrer García, Senior Frontend Developer y Frontend Tech Lead en Valencia. Más de 7 años en proyectos enterprise internacionales: Angular, React, Vue, microfrontends, accesibilidad WCAG y rendimiento.">
 <style>
-:root{--bg:#05070d;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.09);--text:#f4f7ff;--muted:#a7b3cc;--accent:#67e8f9;--accent2:#a78bfa;--line:rgba(255,255,255,.13);--bad:#fca5a5;--ok:#86efac;--warn:#fde68a}
+@import url('https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
+:root{--bg:#F7FAF5;--panel:#FFFFFF;--panel2:#F1F5F0;--text:#181D1A;--muted:#3F4943;--accent:#00543A;--accent2:#0D6E4E;--line:#BEC9C1;--bad:#BA1A1A;--ok:#006C4C;--warn:#B56100}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 15% -10%,rgba(103,232,249,.22),transparent 60%),radial-gradient(800px 500px at 90% 0%,rgba(167,139,250,.20),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(34,197,94,.10),transparent 60%);pointer-events:none;z-index:-1}
-main{max-width:1120px;margin:0 auto;padding:28px 20px 90px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0 34px;flex-wrap:wrap}
-.logo{font-weight:900;letter-spacing:-.02em;font-size:1.1rem}.logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav a{color:var(--muted);text-decoration:none;font-weight:700}nav a:hover{color:var(--text)}
-h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:.98;letter-spacing:-.045em;margin:14px 0 20px;max-width:12ch}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(1.7rem,3.5vw,2.5rem);letter-spacing:-.03em;line-height:1.1;margin:0 0 14px}
-h3{letter-spacing:-.01em}.lead{font-size:clamp(1.1rem,2vw,1.35rem);color:var(--muted);max-width:46rem}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;color:var(--muted);font-weight:700;font-size:.92rem}
-.punto{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 6px rgba(34,197,94,.15)}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:26px;padding:28px;margin:22px 0;backdrop-filter:blur(14px);box-shadow:0 24px 70px rgba(0,0,0,.35)}
-.hero-card{padding:clamp(24px,4vw,44px)}
-form{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-input{flex:1 1 300px;padding:17px 20px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);font-size:1.05rem;outline:none}
-input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(103,232,249,.18)}
-button,.button{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#06121f;font-weight:900;text-decoration:none;padding:16px 26px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;box-shadow:0 14px 34px rgba(103,232,249,.22);transition:transform .18s ease,box-shadow .18s ease}
-button:hover,.button:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(167,139,250,.30)}
-button[disabled]{opacity:.55;cursor:wait;transform:none}
-.secundario{background:transparent;color:var(--accent);border:1px solid var(--line);box-shadow:none}
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+main{max-width:1120px;margin:0 auto;padding:0 32px 72px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 36px;flex-wrap:wrap;border-bottom:1px solid #E5E9E4}
+.logo{font-family:'Afacad Flux',sans-serif;font-weight:700;font-size:1.35rem;display:flex;align-items:center;gap:10px}
+.logo::before{content:"∿";display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#00543A;color:#fff;font-size:1.4rem}
+.logo span{color:#0D6E4E}
+nav a{color:var(--muted);text-decoration:none;font-weight:600}nav a:hover{color:#00543A}
+h1{font-family:'Afacad Flux',sans-serif;font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;letter-spacing:-.02em;margin:16px auto 18px;max-width:16ch;text-align:center}
+h1 em{font-style:normal;color:#0D6E4E}
+h2{font-family:'Afacad Flux',sans-serif;font-size:clamp(1.7rem,3.5vw,2.3rem);line-height:1.15;margin:0 0 14px}
+h3{font-family:'Afacad Flux',sans-serif;font-size:1.3rem;margin:.4em 0}
+.lead{font-size:1.15rem;color:var(--muted);max-width:44rem;margin:0 auto;text-align:center}
+.eyebrow{display:flex;width:fit-content;margin:36px auto 0;gap:8px;align-items:center;border:1px solid var(--line);background:#EBEFEA;border-radius:999px;padding:7px 14px;color:#00543A;font-weight:600;font-size:.9rem;font-family:'Spline Sans Mono',monospace}
+.punto{width:9px;height:9px;border-radius:50%;background:#006C4C}
+.card{background:#fff;border:1px solid #DAE5DD;border-radius:12px;padding:28px;margin:22px 0;box-shadow:0 18px 50px rgba(0,84,58,.07)}
+.hero-card{max-width:760px;margin:34px auto;padding:clamp(24px,4vw,40px)}
+form{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+input{flex:1 1 300px;padding:15px 18px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:1rem;font-family:'Spline Sans Mono',monospace;outline:none}
+input:focus{border-color:#00543A;box-shadow:0 0 0 4px rgba(0,108,76,.14)}
+button,.button{display:inline-flex;align-items:center;justify-content:center;background:#00543A;color:#fff;font-weight:700;text-decoration:none;padding:15px 24px;border-radius:8px;border:1px solid #00543A;cursor:pointer;font-size:1rem;transition:all .12s ease-out}
+button:hover,.button:hover{background:#0D6E4E;transform:translateY(-1px)}
+button[disabled]{opacity:.55;cursor:wait}
+.secundario{background:#fff;color:#00543A;border:1px solid var(--line)}
 .acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.muted{color:var(--muted)}.price{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:950;letter-spacing:-.04em}
+.muted{color:var(--muted)}.price{font-family:'Afacad Flux',sans-serif;font-size:3.2rem;font-weight:700;color:#00543A;line-height:1}
 ul{padding-left:1.2rem}li{margin:.5rem 0}
 .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
-.score{border:1px solid var(--line);background:rgba(0,0,0,.22);border-radius:18px;padding:16px;text-align:center}
-.score b{font-size:2.2rem;display:block;letter-spacing:-.04em}.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}
+.score{border:1px solid #DAE5DD;background:#F7FAF5;border-radius:12px;padding:16px;text-align:center}
+.score b{font-family:'Afacad Flux',sans-serif;font-size:2.2rem;display:block;font-variant-numeric:tabular-nums}
+.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}
 #estado{min-height:1.6em}.hidden{display:none}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
-th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
-th{color:var(--muted);font-weight:800}
-.semaforo{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-right:7px;box-shadow:0 0 0 5px rgba(255,255,255,.05)}
-.rojo{background:#ef4444}.ambar{background:#f59e0b}.verde{background:#22c55e}
-.barra{height:14px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden;min-width:120px}
-.barra i{display:block;height:100%;border-radius:999px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #E5E9E4;padding:10px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700}
+.semaforo{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-right:7px}
+.rojo{background:#BA1A1A}.ambar{background:#D97707}.verde{background:#006C4C}
+.barra{height:10px;background:#E5E9E4;border-radius:999px;overflow:hidden;min-width:120px}
+.barra i{display:block;height:100%;border-radius:999px;background:#0D6E4E}
 .grafica{margin:16px 0}.grafica .fila{display:grid;grid-template-columns:170px 1fr 48px;gap:12px;align-items:center;margin:10px 0}
-.marcas{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.marca{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 15px;font-weight:850;color:#dbe7ff}
+.marcas{display:flex;flex-wrap:wrap;gap:10px;margin:24px auto;justify-content:center;max-width:900px}
+.marca{border:1px solid #DAE5DD;background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;color:#00543A}
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;counter-reset:paso}
-.paso{border:1px solid var(--line);border-radius:22px;padding:22px;background:rgba(0,0,0,.20)}
-.paso::before{counter-increment:paso;content:counter(paso);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06121f;font-weight:950;margin-bottom:12px}
-details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:850;font-size:1.05rem}
-.hero{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
-.foto{width:min(300px,80vw);aspect-ratio:1;border-radius:34px;object-fit:cover;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.chips{display:flex;flex-wrap:wrap;gap:9px}.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;font-weight:700}
-.skill{margin:14px 0}.skill span{display:flex;justify-content:space-between;font-weight:750}
-footer{color:var(--muted);margin-top:46px;border-top:1px solid var(--line);padding-top:24px}
+.paso{border:1px solid #DAE5DD;border-radius:12px;padding:22px;background:#F7FAF5}
+.paso::before{counter-increment:paso;content:counter(paso);display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#00543A;color:#fff;font-weight:700;margin-bottom:12px}
+details{border-bottom:1px solid #E5E9E4;padding:16px 0}summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.hero{display:flex;gap:36px;align-items:center;flex-wrap:wrap;padding-top:28px}
+.hero h1{text-align:left;margin-left:0}.hero .lead{text-align:left;margin-left:0}.hero .eyebrow{margin-left:0}
+.foto{width:min(340px,85vw);aspect-ratio:4/5;border-radius:12px;object-fit:cover;border:1px solid #DAE5DD;box-shadow:0 24px 60px rgba(0,84,58,.14)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}.chip{border:1px solid #DAE5DD;background:#F1F5F0;border-radius:999px;padding:7px 13px;font-weight:600}
+.skill{margin:14px 0}.skill span{display:flex;justify-content:space-between;font-weight:600}
+footer{color:var(--muted);margin-top:46px;border-top:1px solid #E5E9E4;padding-top:24px}
 .sticky{position:sticky;bottom:16px;z-index:5;display:flex;justify-content:center;margin-top:28px}
-.sticky .button{padding:17px 30px}
-@media(max-width:640px){.grafica .fila{grid-template-columns:118px 1fr 40px}table{font-size:.85rem}.card{padding:22px}h1{max-width:none}}
+@media(max-width:640px){main{padding:0 18px 60px}.grafica .fila{grid-template-columns:118px 1fr 40px}table{font-size:.85rem}.card{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main>
-<nav><div class="logo">Manuel Ferrer <span>· Frontend Audit</span></div><div><a href="./">Auditoría gratuita</a> &nbsp; <a href="https://manuelferrer.vercel.app/" target="_blank" rel="noopener">Portafolio</a></div></nav>
+<nav><div class="logo">Pulso<span>.dev</span></div><div><a href="./">Auditoría gratuita</a> &nbsp; <a href="https://manuelferrer.vercel.app/" target="_blank" rel="noopener">Portafolio</a></div></nav>
 <section class="hero">
 <img class="foto" src="https://manuelferrer.vercel.app/og-image.jpg" alt="Foto de Manuel Ferrer García">
 <div>
 <span class="eyebrow"><span class="punto"></span> Valencia, España · Remoto · Inglés B2 profesional</span>
-<h1>Manuel Ferrer García</h1>
+<h1>Soy Manuel Ferrer. Construyo y audito productos web de alto rendimiento.</h1>
 <p class="lead"><strong>Senior Frontend Developer &amp; Frontend Tech Lead.</strong> Más de 7 años construyendo y arreglando productos web enterprise internacionales. Si tu web va lenta, inaccesible o cada cambio cuesta una fortuna, ese es exactamente mi terreno.</p>
 <div class="acciones">
 <a class="button" href="./">Auditar mi web gratis</a>
