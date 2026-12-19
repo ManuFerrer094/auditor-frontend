@@ -55,9 +55,10 @@ th{color:var(--muted);font-weight:700}
 .paso{border:1px solid #DAE5DD;border-radius:12px;padding:22px;background:#F7FAF5}
 .paso::before{counter-increment:paso;content:counter(paso);display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#00543A;color:#fff;font-weight:700;margin-bottom:12px}
 details{border-bottom:1px solid #E5E9E4;padding:16px 0}summary{cursor:pointer;font-weight:700;font-size:1.05rem}
-.hero{display:flex;gap:36px;align-items:center;flex-wrap:wrap;padding-top:28px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding-top:28px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
 .hero h1{text-align:left;margin-left:0}.hero .lead{text-align:left;margin-left:0}.hero .eyebrow{margin-left:0}
-.foto{width:min(340px,85vw);aspect-ratio:4/5;border-radius:12px;object-fit:cover;border:1px solid #DAE5DD;box-shadow:0 24px 60px rgba(0,84,58,.14)}
+.foto{width:100%;aspect-ratio:4/5;border-radius:12px;object-fit:cover;border:1px solid #DAE5DD;box-shadow:0 24px 60px rgba(0,84,58,.14)}
 .chips{display:flex;flex-wrap:wrap;gap:9px}.chip{border:1px solid #DAE5DD;background:#F1F5F0;border-radius:999px;padding:7px 13px;font-weight:600}
 .skill{margin:14px 0}.skill span{display:flex;justify-content:space-between;font-weight:600}
 footer{color:var(--muted);margin-top:46px;border-top:1px solid #E5E9E4;padding-top:24px}
@@ -70,7 +71,6 @@ footer{color:var(--muted);margin-top:46px;border-top:1px solid #E5E9E4;padding-t
 <main>
 <nav><div class="logo">Manuel <span>Ferrer</span></div><div><a href="./">Auditoría gratuita</a> &nbsp; <a href="https://manuelferrer.vercel.app/" target="_blank" rel="noopener">Portafolio</a></div></nav>
 <section class="hero">
-<img class="foto" src="https://media.licdn.com/dms/image/v2/D4E03AQHisOMY2zzyvw/profile-displayphoto-scale_200_200/B4EZzEvoR8IQAY-/0/1772827347410?e=2147483647&v=beta&t=p3bauRvGZlmf1BCDRU_TRTyoamPZJCf2r4jQlojZRJ0" alt="Foto de Manuel Ferrer García">
 <div>
 <span class="eyebrow"><span class="punto"></span> Valencia, España · Remoto · Inglés B2 profesional</span>
 <h1>Soy Manuel Ferrer. Construyo y audito productos web de alto rendimiento.</h1>
@@ -80,6 +80,7 @@ footer{color:var(--muted);margin-top:46px;border-top:1px solid #E5E9E4;padding-t
 <a class="button secundario" href="https://manuelferrer.vercel.app/" target="_blank" rel="noopener">Ver mi portafolio completo</a>
 </div>
 </div>
+<img class="foto" src="https://media.licdn.com/dms/image/v2/D4E03AQHisOMY2zzyvw/profile-displayphoto-scale_200_200/B4EZzEvoR8IQAY-/0/1772827347410?e=2147483647&v=beta&t=p3bauRvGZlmf1BCDRU_TRTyoamPZJCf2r4jQlojZRJ0" alt="Foto de Manuel Ferrer García">
 </section>
 
 <section class="card">
