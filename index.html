@@ -37,7 +37,7 @@ th{color:var(--muted);font-weight:700}
 </head>
 <body>
 <main>
-<p class="muted">Manuel Ferrer García · Senior Frontend Developer &amp; Frontend Tech Lead</p>
+<p class="muted">Manuel Ferrer García · Senior Frontend Developer &amp; Frontend Tech Lead · <a href="sobre-mi.html">Sobre mí</a></p>
 <h1>Tu frontend, auditado en vivo.</h1>
 <p class="lead">Mete tu dominio y construyo al momento un informe con rendimiento, accesibilidad, SEO y problemas priorizados. Si quieres el arreglo, la auditoría completa llega en 48 horas.</p>
 
@@ -69,7 +69,7 @@ th{color:var(--muted);font-weight:700}
 <section class="card"><h2>Y después</h2><p class="muted">Si quieres, arreglo lo crítico o actúo como Tech Lead fraccional unas horas por semana.</p></section>
 </div>
 
-<footer>Valencia, España · Remoto · manuferrer094@gmail.com</footer>
+<footer>Valencia, España · Remoto · manuferrer094@gmail.com · <a href="sobre-mi.html">Sobre mí</a></footer>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -219,10 +219,8 @@ $('#form').addEventListener('submit',async e=>{
       '<h4>Problemas priorizados ('+r.problemas.length+')</h4>'+
       (r.problemas.length?'<ul>'+r.problemas.map(p=>'<li><strong>['+esc(p.cat)+'] '+esc(p.titulo)+'</strong> — '+esc(p.detalle)+'</li>').join('')+'</ul>':'<p>Sin problemas evidentes en la medición automática.</p>')+
       '<p class="muted">Medición automática sobre la página pública renderizada. La auditoría de pago añade código, arquitectura, accesibilidad manual, Core Web Vitals reales y plan de arreglo priorizado.</p>'+
-      '<div class="acciones"><a class="button" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=manuferrer094@gmail.com&su='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo)+'">Pedir auditoría</a>'+
-      '<a class="button secundario" href="'+mailto+'">Cliente de correo</a>'+
-      '<button type="button" class="secundario" id="copiar">Copiar texto del correo</button></div>'+
-      '<p class="muted">Si tu navegador no tiene cliente de correo configurado, usa Gmail o copia el texto y envíalo a manuferrer094@gmail.com.</p>';
+      '<div class="acciones"><a class="button" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=manuferrer094@gmail.com&su='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo)+'">Pedir auditoría</a>'+'</div>'+
+      '<p class="muted">¿Dudas antes de pedirla? <a href="sobre-mi.html">Conoce a Manuel</a>: perfil, experiencia y clientes.</p>';
     const copiar=document.getElementById('copiar');
     if(copiar) copiar.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Para: manuferrer094@gmail.com\nAsunto: '+asunto+'\n\n'+cuerpo);copiar.textContent='Texto copiado';}catch{copiar.textContent='Copia manual: manuferrer094@gmail.com';}});
     caja.classList.remove('hidden');
