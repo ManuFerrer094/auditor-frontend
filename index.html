@@ -147,14 +147,14 @@ $('#form').addEventListener('submit',async e=>{
       '<h4>Problemas priorizados</h4>'+
       (problemas.length?'<ul>'+problemas.map(p=>'<li><strong>'+esc(p.titulo)+'</strong> — '+esc(p.detalle)+'</li>').join('')+'</ul>':'<p>Sin problemas evidentes en la medición automática. La auditoría completa revisaría arquitectura, código y accesibilidad manual.</p>')+
       '<p class="muted">Medición automática en tu navegador sobre la página pública. La auditoría de pago añade criterio senior: arquitectura, deuda técnica, testing y plan de arreglo.</p>'+
-      '<div class="acciones"><a class="button" href="'+mailto+'">Pedir auditoría</a>'+
-      '<a class="button secundario" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=manuferrer094@gmail.com&su='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo)+'">Abrir en Gmail</a>'+
+      '<div class="acciones"><a class="button" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=manuferrer094@gmail.com&su='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo)+'">Pedir auditoría</a>'+
+      '<a class="button secundario" href="'+mailto+'">Cliente de correo</a>'+
       '<button type="button" class="secundario" id="copiar">Copiar texto del correo</button></div>'+
       '<p class="muted">Si tu navegador no tiene cliente de correo configurado, usa Gmail o copia el texto y envíalo a manuferrer094@gmail.com.</p>';
     const copiar=document.getElementById('copiar');
     if(copiar) copiar.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Para: manuferrer094@gmail.com\nAsunto: '+asunto+'\n\n'+cuerpo);copiar.textContent='Texto copiado';}catch{copiar.textContent='Copia manual: manuferrer094@gmail.com';}});
     caja.classList.remove('hidden');
-    estado.textContent='Informe listo. El botón Pedir auditoría abre tu correo con los puntos ya escritos.';
+    estado.textContent='Informe listo. El botón Pedir auditoría abre Gmail con los puntos ya escritos.';
   }catch(err){
     estado.textContent='No pude leer ese dominio desde el navegador: puede bloquear bots o no responder. Aun así puedes pedir la auditoría y lo reviso manualmente.';
     caja.innerHTML='<a class="button" href="mailto:manuferrer094@gmail.com?subject='+encodeURIComponent('Auditoría frontend exprés para '+url)+'&body='+encodeURIComponent('Hola Manuel,\n\nQuiero pedir la auditoría frontend completa en 48 horas (490 €) para '+url+'.\n\nPuntos a tratar:\n- Rendimiento\n- Accesibilidad\n- Arquitectura y deuda técnica\n\nGracias.')+'">Pedir auditoría</a>';
