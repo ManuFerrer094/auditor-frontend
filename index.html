@@ -3,73 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auditoría frontend exprés en 48 horas — Manuel Ferrer</title>
-<meta name="description" content="Mete tu dominio y genera en vivo un informe frontend: rendimiento, accesibilidad, SEO y plan de acción. Auditoría completa en 48 horas por 490 €.">
+<title>Auditoría frontend en vivo — Manuel Ferrer</title>
+<meta name="description" content="Mete tu dominio y descubre en vivo qué está frenando tu web: rendimiento, accesibilidad, SEO, seguridad y terceros. Informe gratuito con semáforos y plan de acción.">
 <style>
-:root{color-scheme:light dark;--bg:#0b1220;--card:#111a2e;--text:#eef2ff;--muted:#aab6d3;--accent:#7dd3fc;--line:#24314f;--bad:#fca5a5;--ok:#86efac;--warn:#fde68a}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-main{max-width:920px;margin:0 auto;padding:48px 20px 72px}
-h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:0 0 16px}
-.lead{font-size:1.2rem;color:var(--muted);max-width:44rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:24px 0}
-.price{font-size:2.2rem;font-weight:800}.muted{color:var(--muted)}
-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-input{flex:1 1 280px;padding:14px 16px;border-radius:999px;border:1px solid var(--line);background:#0b1220;color:var(--text);font-size:1rem}
-button,.button{display:inline-block;background:var(--accent);color:#082f49;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:999px;border:0;cursor:pointer;font-size:1rem}
-button[disabled]{opacity:.55;cursor:wait}.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.secundario{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
-.score{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.score b{font-size:2rem;display:block}.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}
-ul{padding-left:1.2rem}li{margin:.45rem 0}
+:root{--bg:#05070d;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.09);--text:#f4f7ff;--muted:#a7b3cc;--accent:#67e8f9;--accent2:#a78bfa;--line:rgba(255,255,255,.13);--bad:#fca5a5;--ok:#86efac;--warn:#fde68a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 15% -10%,rgba(103,232,249,.22),transparent 60%),radial-gradient(800px 500px at 90% 0%,rgba(167,139,250,.20),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(34,197,94,.10),transparent 60%);pointer-events:none;z-index:-1}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 90px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0 34px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:-.02em;font-size:1.1rem}.logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--muted);text-decoration:none;font-weight:700}nav a:hover{color:var(--text)}
+h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:.98;letter-spacing:-.045em;margin:14px 0 20px;max-width:12ch}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.7rem,3.5vw,2.5rem);letter-spacing:-.03em;line-height:1.1;margin:0 0 14px}
+h3{letter-spacing:-.01em}.lead{font-size:clamp(1.1rem,2vw,1.35rem);color:var(--muted);max-width:46rem}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;color:var(--muted);font-weight:700;font-size:.92rem}
+.punto{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 6px rgba(34,197,94,.15)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:26px;padding:28px;margin:22px 0;backdrop-filter:blur(14px);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.hero-card{padding:clamp(24px,4vw,44px)}
+form{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+input{flex:1 1 300px;padding:17px 20px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);font-size:1.05rem;outline:none}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(103,232,249,.18)}
+button,.button{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#06121f;font-weight:900;text-decoration:none;padding:16px 26px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;box-shadow:0 14px 34px rgba(103,232,249,.22);transition:transform .18s ease,box-shadow .18s ease}
+button:hover,.button:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(167,139,250,.30)}
+button[disabled]{opacity:.55;cursor:wait;transform:none}
+.secundario{background:transparent;color:var(--accent);border:1px solid var(--line);box-shadow:none}
+.acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.muted{color:var(--muted)}.price{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:950;letter-spacing:-.04em}
+ul{padding-left:1.2rem}li{margin:.5rem 0}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.score{border:1px solid var(--line);background:rgba(0,0,0,.22);border-radius:18px;padding:16px;text-align:center}
+.score b{font-size:2.2rem;display:block;letter-spacing:-.04em}.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}
 #estado{min-height:1.6em}.hidden{display:none}
-footer{color:var(--muted);font-size:.95rem;margin-top:40px}
 table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
-th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
-th{color:var(--muted);font-weight:700}
-.semaforo{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-right:6px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:800}
+.semaforo{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-right:7px;box-shadow:0 0 0 5px rgba(255,255,255,.05)}
 .rojo{background:#ef4444}.ambar{background:#f59e0b}.verde{background:#22c55e}
-.barra{height:14px;background:#1e293b;border-radius:999px;overflow:hidden;min-width:120px}
-.barra i{display:block;height:100%}
-.grafica{margin:16px 0}.grafica .fila{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;margin:8px 0}
-@media(max-width:640px){.grafica .fila{grid-template-columns:110px 1fr 40px}table{font-size:.85rem}}
+.barra{height:14px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden;min-width:120px}
+.barra i{display:block;height:100%;border-radius:999px}
+.grafica{margin:16px 0}.grafica .fila{display:grid;grid-template-columns:170px 1fr 48px;gap:12px;align-items:center;margin:10px 0}
+.marcas{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.marca{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 15px;font-weight:850;color:#dbe7ff}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;counter-reset:paso}
+.paso{border:1px solid var(--line);border-radius:22px;padding:22px;background:rgba(0,0,0,.20)}
+.paso::before{counter-increment:paso;content:counter(paso);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06121f;font-weight:950;margin-bottom:12px}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:850;font-size:1.05rem}
+.hero{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.foto{width:min(300px,80vw);aspect-ratio:1;border-radius:34px;object-fit:cover;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;font-weight:700}
+.skill{margin:14px 0}.skill span{display:flex;justify-content:space-between;font-weight:750}
+footer{color:var(--muted);margin-top:46px;border-top:1px solid var(--line);padding-top:24px}
+.sticky{position:sticky;bottom:16px;z-index:5;display:flex;justify-content:center;margin-top:28px}
+.sticky .button{padding:17px 30px}
+@media(max-width:640px){.grafica .fila{grid-template-columns:118px 1fr 40px}table{font-size:.85rem}.card{padding:22px}h1{max-width:none}}
 </style>
 </head>
 <body>
 <main>
-<p class="muted">Manuel Ferrer García · Senior Frontend Developer &amp; Frontend Tech Lead · <a href="sobre-mi.html">Sobre mí</a></p>
-<h1>Tu frontend, auditado en vivo.</h1>
-<p class="lead">Mete tu dominio y construyo al momento un informe con rendimiento, accesibilidad, SEO y problemas priorizados. Si quieres el arreglo, la auditoría completa llega en 48 horas.</p>
+<nav><div class="logo">Manuel Ferrer <span>· Frontend Audit</span></div><div><a href="sobre-mi.html">Sobre mí</a> &nbsp; <a href="https://manuelferrer.vercel.app/" target="_blank" rel="noopener">Portafolio</a></div></nav>
+<span class="eyebrow"><span class="punto"></span> Informe gratuito en vivo · Sin registro · 60 segundos</span>
+<h1>Tu web está perdiendo clientes. <em>Descubre por qué.</em></h1>
+<p class="lead">Mete tu dominio y te muestro, con semáforos y evidencia, qué frena tu rendimiento, tu accesibilidad, tu SEO y tu seguridad. Sin humo: los problemas que cuestan dinero, priorizados.</p>
+<div class="marcas"><span class="marca">Ferrovial</span><span class="marca">Repsol</span><span class="marca">Acciona</span><span class="marca">Telefónica</span><span class="marca">QBE</span><span class="marca">Seattle Aquarium</span><span class="marca">CNA</span><span class="marca">Travelzoo</span></div>
+<p class="muted">Más de 7 años como Senior Frontend Developer &amp; Frontend Tech Lead en proyectos enterprise internacionales. <a href="sobre-mi.html">Conoce quién va a arreglar tu web →</a></p>
 
-<section class="card" aria-labelledby="auditar">
+<section class="card hero-card" aria-labelledby="auditar">
 <h2 id="auditar">Genera tu informe ahora</h2>
+<p class="muted">Analizamos la página pública renderizada: velocidad, scripts de terceros, accesibilidad, SEO, cabeceras de seguridad y deuda técnica visible.</p>
 <form id="form">
 <label class="hidden" for="dominio">Dominio</label>
-<input id="dominio" name="dominio" inputmode="url" autocomplete="url" placeholder="ejemplo.com" required>
-<button id="btn" type="submit">Auditar dominio</button>
+<input id="dominio" name="dominio" inputmode="url" autocomplete="url" placeholder="tuempresa.com" required>
+<button id="btn" type="submit">Auditar mi web gratis →</button>
 </form>
 <p id="estado" class="muted" role="status"></p>
 <div id="informe" class="hidden"></div>
 </section>
 
 <section class="card">
-<div class="price">490 € <span class="muted" style="font-size:1rem">auditoría completa, precio cerrado</span></div>
-<ul>
-<li>Informe priorizado de rendimiento y Core Web Vitals.</li>
-<li>Accesibilidad WCAG: barreras reales para usuarios y riesgo legal.</li>
-<li>Arquitectura frontend: Angular, React, Vue, microfrontends y design systems.</li>
-<li>Testing, calidad y código generado por IA bajo criterio senior.</li>
-<li>Plan de acción: esta semana, este mes, este trimestre.</li>
-</ul>
+<h2>Cómo funciona</h2>
+<div class="pasos">
+<div class="paso"><h3>Mete tu dominio</h3><p class="muted">Sin registro, sin instalar nada y sin dar acceso a tu código.</p></div>
+<div class="paso"><h3>Lee el semáforo</h3><p class="muted">Crítico, importante o menor, con tablas de terceros y scripts bloqueantes.</p></div>
+<div class="paso"><h3>Pide el arreglo</h3><p class="muted">Un clic abre el correo con los puntos a tratar ya escritos.</p></div>
+</div>
 </section>
 
 <div class="grid">
-<section class="card"><h2>Para quién</h2><p class="muted">Empresas con producto web Angular, React o Vue que va lento, inaccesible o difícil de mantener.</p></section>
-<section class="card"><h2>Qué recibes</h2><p class="muted">Informe claro, sin humo: problemas, impacto en negocio, arreglo recomendado y orden de prioridad.</p></section>
-<section class="card"><h2>Y después</h2><p class="muted">Si quieres, arreglo lo crítico o actúo como Tech Lead fraccional unas horas por semana.</p></section>
+<section class="card"><h2>Velocidad que vende</h2><p class="muted">Cada script de terceros y cada imagen pesada es un cliente esperando. Detectamos qué bloquea tu primera pantalla.</p></section>
+<section class="card"><h2>Accesibilidad y riesgo legal</h2><p class="muted">En Europa la accesibilidad ya es obligación para muchos negocios. Vemos barreras reales para tus usuarios.</p></section>
+<section class="card"><h2>Confianza y seguridad</h2><p class="muted">Cabeceras, cookies y contenido mixto: lo que un cliente técnico o un auditor miraría antes de confiar.</p></section>
 </div>
 
-<footer>Valencia, España · Remoto · manuferrer094@gmail.com · <a href="sobre-mi.html">Sobre mí</a></footer>
+<section class="card">
+<div class="price">490 €</div>
+<h2>Auditoría completa en 48 horas</h2>
+<p class="muted">Precio cerrado. Informe priorizado con impacto en negocio, plan esta semana / este mes / este trimestre y criterio senior sobre arquitectura Angular, React o Vue, microfrontends, design systems, testing y código generado por IA.</p>
+<ul>
+<li>Rendimiento y Core Web Vitals con plan de arreglo.</li>
+<li>Accesibilidad WCAG: barreras reales y riesgo legal.</li>
+<li>Arquitectura y deuda técnica que encarece cada cambio.</li>
+<li>Qué arreglar primero, qué puede esperar y qué no tocar.</li>
+</ul>
+<div class="acciones"><a class="button" href="#auditar">Empezar por el informe gratis</a><a class="button secundario" href="sobre-mi.html">Ver mi perfil completo</a></div>
+</section>
+
+<section class="card">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿El informe gratuito es de verdad gratis?</summary><p class="muted">Sí. Sin registro y sin compromiso. Si el informe te duele, tú decides si pides la auditoría completa.</p></details>
+<details><summary>¿Necesitas acceso a mi código?</summary><p class="muted">Para el informe en vivo, no: analizamos tu página pública. La auditoría de pago puede profundizar en arquitectura y código si tú lo autorizas.</p></details>
+<details><summary>¿Qué recibo en 48 horas?</summary><p class="muted">Un informe claro y priorizado: problemas, evidencia, impacto en negocio, arreglo recomendado y orden de actuación.</p></details>
+<details><summary>¿Y si mi web es Angular, React o Vue?</summary><p class="muted">Es mi especialidad: más de 7 años con Angular, React y Vue en entornos enterprise, microfrontends y design systems.</p></details>
+</section>
+<div class="sticky"><a class="button" href="#auditar">Auditar mi web gratis →</a></div>
+<footer>Manuel Ferrer García · Senior Frontend Developer &amp; Frontend Tech Lead · Valencia, España · Remoto · manuferrer094@gmail.com · <a href="sobre-mi.html">Sobre mí</a></footer>
 </main>
 <script>
 const $=s=>document.querySelector(s);
